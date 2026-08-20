@@ -3,6 +3,10 @@
 One per pillar, one per month. Each is small enough to build in ~6-8 hours of Claude Code time spread
 across four weeks, and each generates a month of unredactable, publishable numbers.
 
+**Retargeted at your list.** Each artifact is pointed at companies you actually want to work for — see
+[`06-target-companies.md`](06-target-companies.md#finding-4--retarget-the-artifacts-at-the-list). That single
+change turns each one from a writing sample into an audition.
+
 **Build them in public.** Week 1 you announce the question. Weeks 2-3 you post the mess. Week 4 you ship
 the artifact and the Substack essay. The build *is* the content — you are not building first and posting
 after.
@@ -49,15 +53,34 @@ number?"**, which is the question most teams cannot answer.
 **Publishable numbers this generates:** model-vs-model accuracy on the same task, judge/human agreement
 rate, how much a one-word prompt change moves the score, cost per eval run.
 
+### The demo case: coding agents
+
+Run the harness on **four coding agents given the same 20 tasks** — candidates from your list: Cursor,
+Replit Agent, Devin (Cognition), Lovable, plus Claude Code as a reference. Measure task completion,
+**human intervention rate**, cost per completed task, and time-to-passing-tests.
+
+This is the highest-leverage single choice in the quarter. It proves eval rigor to the frontier labs and
+it is directly about the products of four P1 companies — who all live on X, where a benchmark like this
+travels furthest.
+
+**One condition, and it is not optional: benchmark fairly or don't publish.** Identical tasks, identical
+time budget, published methodology, and an explicit list of what you couldn't control. Publish the harness
+so anyone can re-run it, and name where you'd expect the result to be contested. These teams read
+benchmarks of their own products very closely. A sloppy one is worse than silence.
+
 ---
 
 ## Artifact 2 — Technical Architectural Fluency
 
 ### "Same Feature, Four Ways" — the benchmark
 
-Pick **one** narrow, realistic task. Suggested: *"answer questions about a 200-page public document"* —
-use an SEC 10-K, a government policy PDF, or an open-source project's full docs. Public source, so every
-number is publishable.
+Pick **one** narrow, realistic task. Make it **enterprise document search over a large public corpus** —
+an SEC 10-K set, a government policy archive, or an open-source project's full docs. Public source, so
+every number is publishable.
+
+That framing is deliberate: it is the exact problem Glean, Sierra, Databricks and Fireworks sell into, so
+the benchmark reads as domain fluency to your entire infrastructure and enterprise-AI cluster rather than
+as a toy.
 
 Build it four ways against the same 50-question golden set:
 
@@ -102,8 +125,20 @@ retry rate · % of requests that fail and get re-run by the user · support cost
 
 ### Five pricing teardowns
 
-Screenshot and analyze the public pricing pages of five real AI companies. Suggested spread: one seat-based,
-one pure usage/credits, one hybrid, one outcome-priced, one that visibly changed model mid-year. For each:
+Screenshot and analyze five pricing pages **from your own target list**. Pricing on this list moves fast —
+treat these as candidates and go read the current pages:
+
+- **Sierra** — the reference case for outcome pricing (per resolution). Write about outcome pricing without
+  addressing Sierra and cluster D will notice.
+- **Cursor** — changed pricing and took public heat. Your best "what did they change, and what does the
+  change reveal about what broke" section.
+- **Replit** — moved toward effort/usage pricing with similar friction. Cursor and Replit together are the
+  entire seat-vs-usage argument playing out in public, at two of your P1s.
+- **Fal** — near-pure per-second inference pricing; the cleanest case of price tracking cost directly.
+- **Vercel** or **ElevenLabs** — credit systems, and the predictability problem credits create.
+- **Decagon** — the second outcome-priced comparison against Sierra.
+
+For each:
 
 - What unit are they charging for, and does it correlate with their cost?
 - Where does a power user become unprofitable?

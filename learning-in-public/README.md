@@ -94,15 +94,17 @@ where the recruiter conversation actually starts.
 | [`03-calendar-q1.md`](03-calendar-q1.md) | All 12 weeks, every post, with hooks written |
 | [`04-playbooks.md`](04-playbooks.md) | Per-channel format rules, structures, and the hook library |
 | [`05-metrics.md`](05-metrics.md) | What to track, what to ignore, the monthly review ritual |
+| [`06-target-companies.md`](06-target-companies.md) | **Your 67-company list mapped to content clusters** — who each pillar reaches, revised channel weighting, and how to retarget the artifacts |
 | [`templates/`](templates/) | Fill-in-the-blank files for the weekly Unit, posts, and essays |
 
 ---
 
 ## Start here
 
-1. Read [`01-positioning.md`](01-positioning.md), write your one-liner, update your LinkedIn headline. **30 min, today.**
-2. Read the redaction rules in the same file. **Do not skip this.** You post about real work.
-3. Open [`03-calendar-q1.md`](03-calendar-q1.md) at Week 1 and do the Sunday block.
+1. Read [`06-target-companies.md`](06-target-companies.md) — it reconciles this plan against your actual target list and changes the channel weighting.
+2. Read [`01-positioning.md`](01-positioning.md), write your one-liner, update your LinkedIn headline. **30 min, today.**
+3. Read the redaction rules in the same file. **Do not skip this.** You post about real work.
+4. Open [`03-calendar-q1.md`](03-calendar-q1.md) at Week 1 and do the Sunday block.
 
 Do not build the flagship artifacts before you start posting. You post *while* building them. The build
 is the content.

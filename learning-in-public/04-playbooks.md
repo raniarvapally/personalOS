@@ -5,8 +5,8 @@ one message copy-pasted. **Same Unit, four different shapes.**
 
 | Channel | Job | Audience | Success looks like |
 |---|---|---|---|
-| **LinkedIn** | Get hired | Hiring managers, peers, execs | A VP of Product DMs you |
-| **X** | Get quoted | Practitioners, AI-native builders | Someone with 50k followers quotes you |
+| **LinkedIn** | Get hired | Enterprise-motion and fintech targets (clusters D, F) | A VP of Product DMs you |
+| **X** | **Get hired** | **Dev tools, labs, infra (clusters A, B, C) — 10 of your 18 P1s** | A founder or PM at a P1 replies |
 | **IG / TikTok** | Get known | Cold audience who don't know AI PM is a job | A stranger says "I've seen your stuff" |
 | **Substack** | Get believed | Anyone who already decided you're interesting | Someone reads it before an interview |
 
@@ -14,8 +14,14 @@ one message copy-pasted. **Same Unit, four different shapes.**
 
 ## LinkedIn
 
-**2x/week: Tuesday and Thursday, 7:30-9:00am your audience's time.** This is the channel that pays the
-mortgage. Everything else feeds it.
+**2x/week: Tuesday and Thursday, 7:30-9:00am your audience's time.**
+
+This reaches your enterprise-motion targets — Glean, Sierra, Harvey, Abridge, Decagon — and your fintech
+and commerce targets — Stripe, Shopify, Google, Ramp, Rippling. That's 29 companies and 5 P1s, and those
+orgs genuinely use LinkedIn.
+
+It reaches Cursor, Vercel, Replit, Anthropic and Fireworks far less well. Those are on X. Hold LinkedIn at
+2x/week; don't expect it to carry the whole list.
 
 ### The five structures — rotate, don't repeat two weeks running
 
@@ -84,15 +90,25 @@ Lowest-effort, and it makes the later Number Reveal land harder because people w
 
 ## X
 
-**As needed. Never scheduled. Never a content obligation.**
+**3-5x/week, about 15 minutes total.** *(Revised — the original "as needed" was wrong for your list.)*
 
-X's job here is to be the place your sharpest sentences get quoted by people with bigger audiences. It
-rewards compression and punishes effort-signaling — the exact inverse of LinkedIn.
+Ten of your eighteen P1s sit in clusters where the decision-makers are on X and are barely on LinkedIn:
+Cursor, Vercel, Replit, Lovable, Fireworks, Fal, Supabase, Anthropic, OpenAI, NVIDIA-adjacent infra. For
+those companies X is not a secondary channel — it is *the* channel.
 
-### Post only when one of these five triggers fires
+The 15 minutes is real, because **you are not writing anything new.** Every X post is an extraction from a
+LinkedIn post, a Substack draft, or a benchmark you already ran. What changes from the original plan is
+that you stop waiting for a trigger and post the sharp line from every Unit as a matter of course.
+
+**Replies matter more than posts here.** For an account without reach, three substantive replies a week to
+people building at cluster A and B companies will do more than three posts. Reply with a number or a
+disagreement, never with agreement.
+
+### The five things worth posting
 
 1. **You wrote a sentence that survives alone.** Extract it. No context, no thread, no link. This is
-   ~80% of your X activity and takes 60 seconds.
+   ~80% of your X activity and takes 60 seconds. **Do this for every Unit, every week** — not only when
+   something feels quotable.
 2. **A model or pricing change drops** and you can say something about the *product* implications within
    a few hours, while everyone else is posting the announcement.
 3. **A LinkedIn post outperformed.** Repost the core claim in compressed form 2-3 days later.
@@ -116,6 +132,13 @@ rewards compression and punishes effort-signaling — the exact inverse of Linke
 
 **2x/week: Monday and Friday. Same video, both platforms, no re-edit.** Vertical, 25-60 seconds, captions
 burned in — most of your views are silent.
+
+**Be clear about the job this channel is doing.** It will not reach a hiring manager at any company on your
+list — nobody at Glean or Databricks is finding their next PM on TikTok. That is not an argument for
+dropping it. Cursor, Replit, Lovable, Vercel, Gamma, Granola, ElevenLabs and Wispr Flow are product-led
+companies whose growth comes from individuals choosing them, and **for a PLG company a PM who has built an
+audience of developers and product people is a candidate carrying distribution, not a candidate with a
+hobby.** That is a hireable asset. Keep the cadence; know it's building the asset, not generating leads.
 
 You said you'll do both talking head and screen. Use them for different jobs:
 

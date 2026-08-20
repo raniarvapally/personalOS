@@ -185,6 +185,24 @@ button.reset:focus-visible,input:focus-visible{outline:2px solid var(--accent);o
 .ship b{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pc);display:block;margin-bottom:.2rem}
 
 /* ---------- redaction ---------- */
+.clusters{display:grid;gap:.6rem}
+.cl{
+  display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:baseline;
+  background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--pc);
+  border-radius:2px;padding:.85rem 1rem;box-shadow:var(--shadow);
+}
+.cl .k{font-family:var(--mono);font-size:.8125rem;font-weight:600;color:var(--pc)}
+.cl .body h5{margin:0 0 .2rem;font-size:.9375rem;font-weight:600;letter-spacing:-.005em}
+.cl .body p{margin:0;font-size:.875rem;color:var(--ink-2)}
+.cl .body .co{margin:.35rem 0 0;font-family:var(--mono);font-size:.6875rem;color:var(--ink-3);line-height:1.5}
+.cl .p1{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.06em;color:var(--ink-3);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.cl.dim{opacity:.72}
+@media(max-width:38rem){.cl{grid-template-columns:auto 1fr;}.cl .p1{grid-column:2;text-align:left;margin-top:.3rem}}
+.callout{
+  background:var(--surface-2);border-left:3px solid var(--accent);border-radius:2px;
+  padding:1rem 1.15rem;margin:1.25rem 0 0;font-size:.9375rem;
+}
+.callout b{font-weight:600}
 .guard{background:var(--surface);border:1px solid var(--rule);border-radius:2px;padding:1.25rem 1.35rem;box-shadow:var(--shadow)}
 .guard ol{margin:.5rem 0 0;padding-left:1.2rem;display:grid;gap:.5rem}
 .guard li{font-size:.9375rem;color:var(--ink-2)}
@@ -201,7 +219,7 @@ a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
 <header class="mast">
   <div class="label">12-week path · AI product leadership</div>
   <h1>Ship the Numbers</h1>
-  <p class="sub">A quarter of learning in public, built for someone who already ships AI products and has no spare hours. One unit of real work a week, decomposed across four channels.</p>
+  <p class="sub">A quarter of learning in public, built for someone who already ships AI products and has no spare hours. One unit of real work a week, decomposed across four channels — and pointed at 67 specific companies.</p>
   <div class="rule-quote">
     <div class="label">The one rule</div>
     <p>Never post a claim. Post an artifact, then say what it taught you.</p>
@@ -218,12 +236,12 @@ a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
       <li><b>LinkedIn B · Thu</b><span>The counter-argument, or the detail</span></li>
       <li><b>Video 1 · Mon</b><span>Talking head — the hook and the number</span></li>
       <li><b>Video 2 · Fri</b><span>Screen recording — the number moving on camera</span></li>
-      <li><b>X · triggered</b><span>The sharpest sentence, unpadded</span></li>
+      <li><b>X · 3–5×/wk</b><span>The sharpest sentence, unpadded — where 10 of your 18 P1s live</span></li>
       <li><b>4 units → Substack</b><span>Last Sunday of the month — the definitive version</span></li>
     </ul>
   </div>
 
-  <h3>The week — 3h45m</h3>
+  <h3>The week — 4h</h3>
   <div class="tablewrap">
     <table>
       <thead><tr><th>When</th><th>Min</th><th>What</th></tr></thead>
@@ -233,7 +251,7 @@ a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
         <tr><td class="t">Mon</td><td class="t">10</td><td>Post Video 1. Schedule LinkedIn A for Tue 8am.</td></tr>
         <tr><td class="t">Tue + Thu</td><td class="t">20</td><td><b>Reply to every comment for 30 min after each post.</b> This matters more than the post.</td></tr>
         <tr><td class="t">Thu / Fri</td><td class="t">20</td><td>Post LinkedIn B. Post Video 2.</td></tr>
-        <tr><td class="t">Triggered</td><td class="t">10</td><td>X — only when a sentence survives alone, or news lands.</td></tr>
+        <tr><td class="t">Daily-ish</td><td class="t">15</td><td>X — the sharp line from every Unit, plus three real replies into clusters A and B.</td></tr>
         <tr><td class="t">Last Sun</td><td class="t">+90</td><td>Substack essay, assembled from the month's four Units.</td></tr>
       </tbody>
     </table>
@@ -242,25 +260,25 @@ a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
 
 <section>
   <h2>Three pillars, three artifacts</h2>
-  <p class="deck">Fixed for the quarter. Every post belongs to exactly one. Each artifact is small enough to build in 6–8 hours spread over four weeks — and each generates a month of numbers you can publish without redacting anything.</p>
+  <p class="deck">Fixed for the quarter. Every post belongs to exactly one. Each artifact is small enough to build in 6–8 hours spread over four weeks, generates a month of numbers you can publish without redacting anything — and is pointed at companies you actually want to work for.</p>
   <div class="pillars">
     <div class="pillar" style="--pc:var(--p1)">
       <div class="n">Month 1</div>
       <h4>Problem Selection &amp; Evals</h4>
       <p>You can pick high-ROI use cases and prove a model works against a human baseline.</p>
-      <div class="art">→ ai-problem-triage rubric<br>→ evals-starter harness</div>
+      <div class="art">→ ai-problem-triage rubric<br>→ evals-starter, demoed on<br>&nbsp;&nbsp;&nbsp;four coding agents<br><br>reaches A + B + D</div>
     </div>
     <div class="pillar" style="--pc:var(--p2)">
       <div class="n">Month 2</div>
       <h4>Architectural Fluency</h4>
       <p>You can make context, latency, RAG-vs-fine-tune and agent calls without writing production code.</p>
-      <div class="art">→ Same Feature, Four Ways<br>&nbsp;&nbsp;&nbsp;benchmark + decision tree</div>
+      <div class="art">→ Same Feature, Four Ways<br>&nbsp;&nbsp;&nbsp;on enterprise doc search<br><br>reaches C + D</div>
     </div>
     <div class="pillar" style="--pc:var(--p3)">
       <div class="n">Month 3</div>
       <h4>Monetization &amp; Unit Economics</h4>
       <p>You can price an AI product that has real, growing marginal cost.</p>
-      <div class="art">→ token-pnl calculator<br>→ 5 pricing teardowns</div>
+      <div class="art">→ token-pnl calculator<br>→ 5 teardowns from<br>&nbsp;&nbsp;&nbsp;your own list<br><br>reaches A C D E F</div>
     </div>
   </div>
 </section>
@@ -278,6 +296,74 @@ a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
   <h2>The twelve weeks</h2>
   <p class="deck">Hooks are written to be used, not admired — edit them into your voice, keep the shape. Tick a slot when it ships. Target is 80% over the quarter; the plan expects you to miss about eight.</p>
   <div id="months"></div>
+</section>
+
+
+<section>
+  <h2>Who this reaches</h2>
+  <p class="deck">67 target companies is too many to speak to at once. Reorganized not by what they do, but by <b>what content reaches the people who hire there</b> — and where those people actually are.</p>
+  <div class="clusters">
+    <div class="cl" style="--pc:var(--p1)"><span class="k">A</span>
+      <div class="body"><h5>Agentic dev tools &amp; PLG infra</h5>
+      <p>Hire for product taste and the ability to judge whether an agent is good. Live on <b>X</b>, not LinkedIn.</p>
+      <p class="co">Cursor · Lovable · Vercel · Replit · Cognition · Factory · Supabase · PostHog · Linear · n8n · WorkOS · Hex</p></div>
+      <span class="p1">12 cos<br>4 P1</span></div>
+
+    <div class="cl" style="--pc:var(--p1)"><span class="k">B</span>
+      <div class="body"><h5>Frontier labs &amp; model providers</h5>
+      <p>Hire for rigor. Reached by long-form essays and X — LinkedIn is close to irrelevant here.</p>
+      <p class="co">Anthropic · OpenAI · Safe Superintelligence · Thinking Machines · Mistral · Black Forest Labs · Liquid AI · Mercor</p></div>
+      <span class="p1">8 cos<br>3 P1</span></div>
+
+    <div class="cl" style="--pc:var(--p2)"><span class="k">C</span>
+      <div class="body"><h5>AI infrastructure &amp; serving</h5>
+      <p>Hire for cost, latency and throughput fluency. The four-ways benchmark is almost literally their sales pitch.</p>
+      <p class="co">NVIDIA · Databricks · Fireworks · Fal · Supabase</p></div>
+      <span class="p1">5 cos<br>3 P1</span></div>
+
+    <div class="cl" style="--pc:var(--p2)"><span class="k">D</span>
+      <div class="body"><h5>Applied &amp; vertical AI, enterprise motion</h5>
+      <p>Hire for proving the AI is good enough for a buyer who'll churn if it isn't. Live on <b>LinkedIn</b>.</p>
+      <p class="co">Glean · Sierra · Decagon · Genspark · Harvey · Legora · Clay · Basis · Abridge · OpenEvidence · Chai Discovery · Periodic Labs</p></div>
+      <span class="p1">12 cos<br>1 P1</span></div>
+
+    <div class="cl dim" style="--pc:var(--p3)"><span class="k">E</span>
+      <div class="body"><h5>Creative, voice &amp; media AI</h5>
+      <p>Latency-as-product and distribution. The one cluster where Instagram and TikTok genuinely count.</p>
+      <p class="co">ElevenLabs · Runway · Gamma · Granola · Wispr Flow · World Labs · Fal · Black Forest Labs</p></div>
+      <span class="p1">8 cos<br>1 P1</span></div>
+
+    <div class="cl dim" style="--pc:var(--p3)"><span class="k">F</span>
+      <div class="body"><h5>Fintech, commerce &amp; platforms</h5>
+      <p>Unit economics at scale. Month 3 serves this whole cluster; Stripe literally sells usage-based billing.</p>
+      <p class="co">Google · Stripe · Shopify · Kalshi · Revolut · Airbnb · Ramp · Whatnot · Deel · Rippling · Airwallex · Polymarket · Mercury · Handshake · Base · Figma · Notion</p></div>
+      <span class="p1">17 cos<br>4 P1</span></div>
+
+    <div class="cl dim" style="--pc:var(--ink-3)"><span class="k">G</span>
+      <div class="body"><h5>Robotics &amp; physical AI — content doesn't reach here</h5>
+      <p>Different vocabulary entirely: safety cases, sim-to-real, intervention rates, BOM cost. Pursue Waymo and Figure through people, not posts.</p>
+      <p class="co">Waymo · Figure · Tesla · Applied Intuition · Skild · Physical Intelligence · Bedrock Robotics · Sunday Robotics</p></div>
+      <span class="p1">8 cos<br>2 P1</span></div>
+  </div>
+
+  <div class="callout">
+    <b>Lead with A, C and D.</b> That's 29 companies, 8 P1s, and all three pillars land without modification.
+    <b>B comes free</b> — the essays that serve the labs are the same essays. <b>E and F</b> are served
+    incidentally by the latency and economics months. <b>G, accept that content is the wrong instrument.</b>
+  </div>
+
+  <h3>Revised channel weighting</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Channel</th><th>Was</th><th>Now</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>LinkedIn</td><td class="t">2×/wk</td><td class="t">2×/wk</td><td>Right for D and F — 29 companies, 5 P1s. Won't carry A, B or C.</td></tr>
+        <tr><td><b>X</b></td><td class="t">As needed</td><td class="t"><b>3–5×/wk</b></td><td><b>Where 10 of your 18 P1s are.</b> ~15 min — every post is an extraction from writing that already exists. Three real replies a week beats three posts.</td></tr>
+        <tr><td>IG / TikTok</td><td class="t">2×/wk</td><td class="t">2×/wk</td><td>Won't reach a hiring manager on this list. Keep it anyway: for PLG companies an audience of developers <i>is</i> a qualification.</td></tr>
+        <tr><td>Substack</td><td class="t">Monthly</td><td class="t">Monthly</td><td>Your single best asset for cluster B. Labs read essays.</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section>
@@ -315,14 +401,14 @@ a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
 </section>
 
 <footer>
-  Full system, templates and build specs live in <span style="font-family:var(--mono);font-size:.8125rem">personalOS/learning-in-public/</span>. Progress ticks are stored in this browser only.
+  Full system, templates, build specs and the complete 67-company map live in <span style="font-family:var(--mono);font-size:.8125rem">personalOS/learning-in-public/</span>. Progress ticks are stored in this browser only.
 </footer>
 </div>
 
 <script>
 const MONTHS=[
  {pc:"--p1",label:"Month 1 · Weeks 1–4",title:"Problem Selection & Evals",
-  goal:"By week 4 the triage rubric and eval harness are public, and you've said one genuinely uncomfortable true thing about how AI features get greenlit.",
+  goal:"By week 4 the rubric and eval harness are public — demoed on four coding agents given the same 20 tasks — and you've said one genuinely uncomfortable true thing about how AI features get greenlit. Reaches Cursor, Replit, Lovable and Cognition on the demo case; the frontier labs on the rigor.",
   weeks:[
   {n:1,t:"The demo gap",
    unit:"Take a feature you've shipped. Reconstruct what people believed from the demo vs. what the eval eventually said. Write both numbers down.",
@@ -341,7 +427,7 @@ const MONTHS=[
     ["Video 2 · Fri · screen","“Here's how to measure your human baseline in one afternoon, with a spreadsheet and 50 rows.” Walk it live."]],
    x:"“‘The model is 82% accurate, we can't ship.’ How accurate are your humans? — has ended more debates than any question I know."},
   {n:3,t:"Building the golden set in public",
-   unit:"Actually build the 50-example golden set for evals-starter. Post the mess while it's still messy.",
+   unit:"Build the golden set for evals-starter — 20 identical coding tasks you'll run against Cursor, Replit Agent, Devin and Lovable. Post the mess while it's still messy.",
    slots:[
     ["LinkedIn A · Tue","“I want to tell you about example #34, because it broke my entire mental model of the problem.” The one case where nobody could agree what the right answer was. Best post of the month."],
     ["LinkedIn B · Thu","“Why 50 examples beats 5,000. You'll change the prompt eleven times before the 5,000 set is done.”"],
@@ -350,7 +436,7 @@ const MONTHS=[
    x:"“Half of building an eval set is discovering your team never agreed on what ‘correct’ means. The eval is a byproduct. The disagreement is the finding.”"},
   {n:4,t:"Ship the rubric + harness",
    unit:"Publish ai-problem-triage and evals-starter. Write the essay.",
-   ship:"Artifacts: ai-problem-triage + evals-starter. Substack #1 — “How to know if your AI feature is actually working.” ~1,500 words. Free, no email gate, ever.",
+   ship:"Artifacts: ai-problem-triage + evals-starter, demoed on four coding agents. Substack #1 — “How to know if your AI feature is actually working.” Free, no email gate, ever. Benchmark fairly or don't publish: identical tasks, published methodology, name what you couldn't control.",
    slots:[
     ["LinkedIn A · Tue","Launch. “Six dimensions. The top two are worth 45 of the 100 points, and if a use case fails them nothing else can save it: can you tell if the output was right, and what does a wrong answer cost vs. a missed one?”"],
     ["LinkedIn B · Thu","“Most AI projects don't fail in production. They fail in the first meeting, when nobody asks how we'll know if it worked.” Four doomed greenlights and the question that would have killed each in ten minutes."],
@@ -359,10 +445,10 @@ const MONTHS=[
    x:"Artifact drop: one post, the rubric as an image, the link. Not a thread."}]},
 
  {pc:"--p2",label:"Month 2 · Weeks 5–8",title:"Technical Architectural Fluency",
-  goal:"By week 8 the four-ways benchmark is public with real latency and cost numbers, and you can be trusted in an architecture conversation without a laptop open.",
+  goal:"By week 8 the four-ways benchmark is public with real latency and cost numbers, and you can be trusted in an architecture conversation without a laptop open. Run it on enterprise document search — the exact problem Glean, Sierra, Databricks and Fireworks sell into.",
   weeks:[
   {n:5,t:"Pre-register the experiment",
-   unit:"Announce the benchmark. Pick a public 200-page document, write 50 questions, define the metrics before you have results.",
+   unit:"Announce the benchmark. Pick a large public corpus — an SEC 10-K set, a policy archive, a project's full docs — write 50 questions, define the metrics before you have results.",
    slots:[
     ["LinkedIn A · Tue","“Which is right for document Q&A — long context, RAG, a fine-tune, or an agent loop? Same task, same 50 questions, four builds. Predictions in the comments; I'll post the table in three weeks.” Prediction requests are the highest-comment format that isn't engagement bait."],
     ["LinkedIn B · Thu","“Fine-tuning changes behavior. RAG supplies knowledge. ‘Our model doesn't know our product’ is a RAG problem; ‘our model won't stop writing like a chatbot’ is a fine-tuning problem.”"],
@@ -396,7 +482,7 @@ const MONTHS=[
    x:"Quote your own table. One post, image, link."}]},
 
  {pc:"--p3",label:"Month 3 · Weeks 9–12",title:"Monetization & Unit Economics",
-  goal:"By week 12 token-pnl is public, five teardowns are written, and you own a clear, quotable position on why seat pricing breaks for agents.",
+  goal:"By week 12 token-pnl is public, five teardowns are written, and you own a quotable position on why seat pricing breaks for agents. Tear down your own list: Sierra and Decagon on outcome pricing, Cursor and Replit on the seat-vs-usage fight playing out in public at two of your P1s.",
   weeks:[
   {n:9,t:"Cost per successful task",
    unit:"Build the core of token-pnl. Model the retry tax specifically.",
@@ -415,11 +501,11 @@ const MONTHS=[
     ["Video 2 · Fri · screen","“Same product, three pricing models. Watch what happens to revenue when the AI gets better at its job.”"]],
    x:"“Seat pricing + agents = you get paid less exactly when you deliver more.”"},
   {n:11,t:"The whale problem",
-   unit:"Model margin by user decile. Write the five pricing teardowns.",
+   unit:"Model margin by user decile. Tear down five pricing pages from your own target list — Sierra, Cursor, Replit, Fal, and Vercel or ElevenLabs. Read the current pages; pricing here moves fast.",
    slots:[
     ["LinkedIn A · Tue","“Your most engaged users are losing you the most money, and you're celebrating them in the Monday metrics review.” Where the top decile goes margin-negative, and three fixes that don't feel punitive."],
     ["LinkedIn B · Thu","“Everybody ends up at credits, and everybody's users hate credits.” Credits decouple your price from your cost — which is exactly why nobody can predict their bill, and unpredictable bills kill expansion revenue."],
-    ["Video 1 · Mon · screen","“I ranked five AI companies' pricing pages by how honest they are about what you'll actually pay.” Screen-record and react."],
+    ["Video 1 · Mon · screen","“I ranked five AI companies' pricing pages by how honest they are about what you'll actually pay.” Screen-record and react — every one is a company you want to work for."],
     ["Video 2 · Fri · face","“Your power users are your worst customers and your dashboard is lying to you about it.”"]],
    x:"“Everyone lands on credits. Credits decouple price from cost — which is exactly why users can't predict their bill.”"},
   {n:12,t:"Ship the model + the retro",

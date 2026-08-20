@@ -5,6 +5,10 @@ you are not thinking of four separate ideas, you are saying one thing four ways 
 
 **Weekly slots:** Mon video · Tue LinkedIn A · Thu LinkedIn B · Fri video · X when triggered.
 
+**Retargeted at your list.** Month 1's demo case is coding agents, Month 2's task is enterprise document
+search, and Month 3's teardowns are your own target companies — see
+[`06-target-companies.md`](06-target-companies.md#finding-4--retarget-the-artifacts-at-the-list) for why.
+
 Hooks below are written to be used, not admired. Edit them into your own voice — but keep the *shape*,
 because the shape is what makes them work. Never post a hook that could have been written by someone who
 hasn't done the work.
@@ -14,8 +18,12 @@ hasn't done the work.
 
 # MONTH 1 — Problem Selection & Evals
 
-Goal by Week 4: `ai-problem-triage` and `evals-starter` are public, and you have said one genuinely
-uncomfortable true thing about how AI features get greenlit.
+Goal by Week 4: `ai-problem-triage` and `evals-starter` are public — with the harness demoed on **four
+coding agents given the same 20 tasks** — and you have said one genuinely uncomfortable true thing about
+how AI features get greenlit.
+
+*Reaches: Cursor, Replit, Lovable, Cognition (cluster A) on the demo case; Anthropic, OpenAI, SSI
+(cluster B) on the rigor; Glean, Sierra, Decagon (cluster D) on the human-baseline argument.*
 
 ## Week 1 — The demo gap
 
@@ -91,7 +99,8 @@ more debates than any other question I know."*
 
 ## Week 3 — Building the golden set in public
 
-**Unit:** Actually build the 50-example golden set for `evals-starter`. Post the mess while it's messy.
+**Unit:** Build the golden set for `evals-starter` — 20 identical coding tasks you'll run against Cursor,
+Replit Agent, Devin and Lovable. Post the mess while it's still messy.
 
 **LinkedIn A (Tue)**
 > I spent Sunday building a 50-example eval set and I want to tell you about example #34, because it
@@ -126,7 +135,11 @@ means. The eval is a byproduct. The disagreement is the finding."*
 
 ## Week 4 — SHIP + Substack #1
 
-**Unit:** Publish `ai-problem-triage` and `evals-starter`. Write the essay.
+**Unit:** Publish `ai-problem-triage` and `evals-starter`, demoed on the four coding agents. Write the essay.
+
+**Condition:** benchmark fairly or don't publish — identical tasks, identical time budget, published
+methodology, and an explicit list of what you couldn't control. These teams read benchmarks of their own
+products closely.
 
 **LinkedIn A (Tue) — the launch**
 > I published the rubric I use to decide whether something should be an AI feature at all.
@@ -166,10 +179,15 @@ next question you're chasing, which sets up Month 2.
 Goal by Week 8: the four-ways benchmark is public with real latency and cost numbers, and you can be
 trusted in an architecture conversation without a laptop open.
 
+*Task framing matters: run it on **enterprise document search over a large public corpus** — the exact
+problem Glean, Sierra, Databricks and Fireworks sell into. Reaches cluster C (NVIDIA, Databricks,
+Fireworks, Fal) and cluster D.*
+
 ## Week 5 — Setting up the experiment in public
 
-**Unit:** Announce the four-ways benchmark. Pick the document, write the 50 questions, define the metrics
-*before* you have results. Publicly pre-registering your metrics is itself a credibility move.
+**Unit:** Announce the four-ways benchmark. Pick a large public corpus — an SEC 10-K set, a policy archive,
+a project's full docs — write the 50 questions, define the metrics *before* you have results. Publicly
+pre-registering your metrics is itself a credibility move.
 
 **LinkedIn A (Tue)**
 > This month I'm answering one question with actual numbers instead of opinions:
@@ -394,7 +412,8 @@ revenue when the AI gets better at its job."* Toggle the model on camera.
 
 ## Week 11 — The whale problem and the teardowns
 
-**Unit:** Model margin by user decile. Do the five pricing teardowns.
+**Unit:** Model margin by user decile. Tear down five pricing pages from your own target list — Sierra,
+Cursor, Replit, Fal, and Vercel or ElevenLabs. Read the current pages; pricing on this list moves fast.
 
 **LinkedIn A (Tue)**
 > Your most engaged users are losing you the most money, and you're probably celebrating them in the
@@ -417,7 +436,8 @@ revenue when the AI gets better at its job."* Toggle the model on camera.
 > The two companies handling it best do [X]. Teardowns: [link]
 
 **Video 1 (Mon) — screen, 60s.** Hook: *"I ranked five AI companies' pricing pages by how honest they
-are about what you'll actually pay."* Screen-record the pages, react.
+are about what you'll actually pay."* Screen-record the pages, react. Every one of them is a company you
+want to work for — assume they see it.
 
 **Video 2 (Fri) — talking head, 35s.** Hook: *"Your power users are your worst customers and your
 dashboard is lying to you about it."*
@@ -479,3 +499,8 @@ Same 4-week structure, new pillars, artifacts you now have the credibility to at
 - **AI product org design.** How the PM/eng/data-labeling loop actually has to work, why "prompt owner"
   becomes a real role, and what a weekly eval review looks like. This is the pillar that moves you from
   *AI PM* to *AI product leader* in how people read you.
+- **PLG for AI products** — *added after the target-list review.* Cluster A is almost entirely product-led
+  and your sheet has a `PLG Fit` column, but none of the Q1 pillars speak to growth motion. Q2 candidate
+  artifact: an activation teardown of five AI products' first-run experiences, measuring time-to-first-value
+  and what each one does when the model fails on attempt one. Reaches Cursor, Replit, Lovable, Vercel,
+  Linear, Supabase, PostHog — your densest P1 cluster.
