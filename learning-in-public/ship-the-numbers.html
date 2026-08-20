@@ -1,0 +1,498 @@
+<title>Ship the Numbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
+
+<style>
+:root{
+  --paper:#F3F4F0; --surface:#FBFBF9; --surface-2:#EDEFE9;
+  --ink:#1B1E1C; --ink-2:#4C534C; --ink-3:#7D847C;
+  --rule:#DCDED6; --rule-strong:#C3C7BB;
+  --accent:#5F6E3B;
+  --p1:#5F6E3B; --p2:#3B5A73; --p3:#8A6716;
+  --shadow:0 1px 2px rgba(27,30,28,.05), 0 6px 20px -12px rgba(27,30,28,.18);
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#131613; --surface:#1B1F1A; --surface-2:#232722;
+    --ink:#E9EBE5; --ink-2:#AAB0A7; --ink-3:#787E76;
+    --rule:#2D312B; --rule-strong:#3D423A;
+    --accent:#A8BC72;
+    --p1:#A8BC72; --p2:#89B0CE; --p3:#D6A93F;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 20px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#131613; --surface:#1B1F1A; --surface-2:#232722;
+  --ink:#E9EBE5; --ink-2:#AAB0A7; --ink-3:#787E76;
+  --rule:#2D312B; --rule-strong:#3D423A;
+  --accent:#A8BC72;
+  --p1:#A8BC72; --p2:#89B0CE; --p3:#D6A93F;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 20px -12px rgba(0,0,0,.6);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:53rem;margin:0 auto;padding:0 1.25rem 6rem}
+
+/* ---------- utility type ---------- */
+.label{
+  font-family:var(--mono); font-size:.6875rem; font-weight:600;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3);
+}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- masthead ---------- */
+header.mast{padding:4.5rem 0 2.5rem;border-bottom:1px solid var(--rule)}
+.mast h1{
+  font-family:var(--display); font-weight:600; font-size:clamp(2.6rem,8vw,4.2rem);
+  line-height:1.02; letter-spacing:-.02em; margin:.6rem 0 0; text-wrap:balance;
+}
+.mast .sub{
+  font-size:1.0625rem; color:var(--ink-2); max-width:34rem; margin:1.1rem 0 0;
+}
+.rule-quote{
+  margin:2.25rem 0 0; padding:1.15rem 1.35rem;
+  background:var(--surface); border:1px solid var(--rule);
+  border-left:3px solid var(--accent); border-radius:2px; box-shadow:var(--shadow);
+}
+.rule-quote p{margin:.35rem 0 0;font-family:var(--display);font-size:1.25rem;line-height:1.4;letter-spacing:-.01em}
+
+/* ---------- sections ---------- */
+section{padding-top:3.5rem}
+h2{
+  font-family:var(--display); font-weight:600; font-size:1.75rem;
+  letter-spacing:-.015em; margin:0 0 .35rem; text-wrap:balance;
+}
+h2 + .deck{margin:0 0 1.5rem;color:var(--ink-2);max-width:40rem}
+h3{font-size:1rem;font-weight:600;margin:2rem 0 .6rem;letter-spacing:-.005em}
+
+/* ---------- engine diagram ---------- */
+.engine{
+  display:grid;gap:.5rem;background:var(--surface);border:1px solid var(--rule);
+  border-radius:2px;padding:1.25rem;box-shadow:var(--shadow);
+}
+.engine .unit{
+  font-family:var(--mono);font-weight:600;font-size:.8125rem;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--accent);
+  padding-bottom:.75rem;border-bottom:1px solid var(--rule);
+}
+.engine ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.engine li{display:grid;grid-template-columns:9.5rem 1fr;gap:.75rem;font-size:.9375rem;align-items:baseline}
+.engine li b{font-family:var(--mono);font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.engine li span{color:var(--ink-2)}
+@media(max-width:34rem){.engine li{grid-template-columns:1fr;gap:.1rem}}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:2px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:26rem;font-size:.9375rem}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);background:var(--surface-2);
+}
+tbody tr:last-child td{border-bottom:0}
+td.t{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-2)}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.pillar{
+  background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--pc);
+  border-radius:2px;padding:1.1rem 1.15rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.5rem;
+}
+.pillar .n{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--pc)}
+.pillar h4{margin:0;font-size:1.0625rem;font-weight:600;letter-spacing:-.01em}
+.pillar p{margin:0;font-size:.9375rem;color:var(--ink-2)}
+.pillar .art{margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--rule-strong);font-family:var(--mono);font-size:.75rem;color:var(--ink-2)}
+
+/* ---------- progress bar ---------- */
+.tracker{
+  position:sticky;top:0;z-index:20;background:var(--paper);
+  border-bottom:1px solid var(--rule);
+  padding:.6rem 0;margin-top:3.5rem;
+}
+.tracker .inner{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}
+.bar{flex:1 1 8rem;height:6px;background:var(--surface-2);border:1px solid var(--rule);border-radius:99px;overflow:hidden;min-width:6rem}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.pct{font-family:var(--mono);font-weight:600;font-size:.875rem;font-variant-numeric:tabular-nums}
+button.reset{
+  font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule-strong);color:var(--ink-3);
+  padding:.3rem .6rem;border-radius:2px;cursor:pointer;
+}
+button.reset:hover{color:var(--ink);border-color:var(--ink-3)}
+button.reset:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- month + week ---------- */
+.month-head{margin:3.25rem 0 1.25rem;padding-bottom:.6rem;border-bottom:2px solid var(--pc)}
+.month-head .label{color:var(--pc)}
+.month-head h3{margin:.25rem 0 .3rem;font-family:var(--display);font-size:1.5rem;font-weight:600;letter-spacing:-.015em}
+.month-head p{margin:0;font-size:.9375rem;color:var(--ink-2);max-width:42rem}
+
+.week{
+  background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--pc);
+  border-radius:2px;margin-bottom:.9rem;box-shadow:var(--shadow);overflow:hidden;
+}
+.week > summary{
+  list-style:none;cursor:pointer;padding:.95rem 1.1rem;
+  display:grid;grid-template-columns:auto 1fr auto;gap:.85rem;align-items:baseline;
+}
+.week > summary::-webkit-details-marker{display:none}
+.week > summary:hover{background:var(--surface-2)}
+.wk{font-family:var(--mono);font-size:.75rem;font-weight:600;letter-spacing:.08em;color:var(--pc);font-variant-numeric:tabular-nums}
+.wt{font-weight:600;letter-spacing:-.005em}
+.count{font-family:var(--mono);font-size:.75rem;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.week[open] > summary{border-bottom:1px solid var(--rule)}
+.wbody{padding:1rem 1.1rem 1.15rem}
+.unit{
+  font-size:.9375rem;color:var(--ink-2);margin:0 0 1rem;padding:.7rem .85rem;
+  background:var(--surface-2);border-radius:2px;
+}
+.unit b{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:.2rem}
+
+.slots{display:grid;gap:.55rem;margin:0;padding:0;list-style:none}
+.slot{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start}
+.slot input{
+  appearance:none;-webkit-appearance:none;margin:.28rem 0 0;flex:none;
+  width:1.05rem;height:1.05rem;border:1.5px solid var(--rule-strong);border-radius:2px;
+  background:var(--surface);cursor:pointer;position:relative;
+}
+.slot input:checked{background:var(--pc);border-color:var(--pc)}
+.slot input:checked::after{
+  content:"";position:absolute;left:.3rem;top:.09rem;width:.28rem;height:.58rem;
+  border:solid var(--surface);border-width:0 2px 2px 0;transform:rotate(42deg);
+}
+.slot .meta{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:.1rem}
+.slot .hook{font-size:.9375rem;line-height:1.5;color:var(--ink)}
+.slot input:checked ~ label .hook{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
+.slot label{cursor:pointer}
+.xtrig{
+  margin-top:.9rem;padding-top:.8rem;border-top:1px dashed var(--rule-strong);
+  font-size:.875rem;color:var(--ink-2);
+}
+.xtrig b{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.ship{
+  margin-top:.9rem;padding:.7rem .85rem;border-radius:2px;
+  background:var(--surface-2);border-left:2px solid var(--pc);font-size:.9375rem;
+}
+.ship b{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pc);display:block;margin-bottom:.2rem}
+
+/* ---------- redaction ---------- */
+.guard{background:var(--surface);border:1px solid var(--rule);border-radius:2px;padding:1.25rem 1.35rem;box-shadow:var(--shadow)}
+.guard ol{margin:.5rem 0 0;padding-left:1.2rem;display:grid;gap:.5rem}
+.guard li{font-size:.9375rem;color:var(--ink-2)}
+.guard li b{color:var(--ink);font-weight:600}
+.gate{margin-top:1.15rem;padding-top:1rem;border-top:1px solid var(--rule);font-family:var(--display);font-size:1.125rem;line-height:1.45}
+
+footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--rule);color:var(--ink-3);font-size:.875rem}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="label">12-week path · AI product leadership</div>
+  <h1>Ship the Numbers</h1>
+  <p class="sub">A quarter of learning in public, built for someone who already ships AI products and has no spare hours. One unit of real work a week, decomposed across four channels.</p>
+  <div class="rule-quote">
+    <div class="label">The one rule</div>
+    <p>Never post a claim. Post an artifact, then say what it taught you.</p>
+  </div>
+</header>
+
+<section>
+  <h2>The engine</h2>
+  <p class="deck">You don't generate content. You generate one <b>Unit</b> — a decision, an experiment, a teardown, or a piece of a build — and decompose it. You are never staring at a blank page.</p>
+  <div class="engine">
+    <div class="unit">One unit ↓</div>
+    <ul>
+      <li><b>LinkedIn A · Tue</b><span>The argument</span></li>
+      <li><b>LinkedIn B · Thu</b><span>The counter-argument, or the detail</span></li>
+      <li><b>Video 1 · Mon</b><span>Talking head — the hook and the number</span></li>
+      <li><b>Video 2 · Fri</b><span>Screen recording — the number moving on camera</span></li>
+      <li><b>X · triggered</b><span>The sharpest sentence, unpadded</span></li>
+      <li><b>4 units → Substack</b><span>Last Sunday of the month — the definitive version</span></li>
+    </ul>
+  </div>
+
+  <h3>The week — 3h45m</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>When</th><th>Min</th><th>What</th></tr></thead>
+      <tbody>
+        <tr><td class="t">Sun eve</td><td class="t">45</td><td>Pick the Unit. Write both LinkedIn posts in one sitting.</td></tr>
+        <tr><td class="t">Sun/Mon</td><td class="t">30</td><td>Batch-record both videos back to back. Same shirt, same light, one take.</td></tr>
+        <tr><td class="t">Mon</td><td class="t">10</td><td>Post Video 1. Schedule LinkedIn A for Tue 8am.</td></tr>
+        <tr><td class="t">Tue + Thu</td><td class="t">20</td><td><b>Reply to every comment for 30 min after each post.</b> This matters more than the post.</td></tr>
+        <tr><td class="t">Thu / Fri</td><td class="t">20</td><td>Post LinkedIn B. Post Video 2.</td></tr>
+        <tr><td class="t">Triggered</td><td class="t">10</td><td>X — only when a sentence survives alone, or news lands.</td></tr>
+        <tr><td class="t">Last Sun</td><td class="t">+90</td><td>Substack essay, assembled from the month's four Units.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Three pillars, three artifacts</h2>
+  <p class="deck">Fixed for the quarter. Every post belongs to exactly one. Each artifact is small enough to build in 6–8 hours spread over four weeks — and each generates a month of numbers you can publish without redacting anything.</p>
+  <div class="pillars">
+    <div class="pillar" style="--pc:var(--p1)">
+      <div class="n">Month 1</div>
+      <h4>Problem Selection &amp; Evals</h4>
+      <p>You can pick high-ROI use cases and prove a model works against a human baseline.</p>
+      <div class="art">→ ai-problem-triage rubric<br>→ evals-starter harness</div>
+    </div>
+    <div class="pillar" style="--pc:var(--p2)">
+      <div class="n">Month 2</div>
+      <h4>Architectural Fluency</h4>
+      <p>You can make context, latency, RAG-vs-fine-tune and agent calls without writing production code.</p>
+      <div class="art">→ Same Feature, Four Ways<br>&nbsp;&nbsp;&nbsp;benchmark + decision tree</div>
+    </div>
+    <div class="pillar" style="--pc:var(--p3)">
+      <div class="n">Month 3</div>
+      <h4>Monetization &amp; Unit Economics</h4>
+      <p>You can price an AI product that has real, growing marginal cost.</p>
+      <div class="art">→ token-pnl calculator<br>→ 5 pricing teardowns</div>
+    </div>
+  </div>
+</section>
+
+<div class="tracker">
+  <div class="inner">
+    <span class="label">Shipped / planned</span>
+    <span class="bar"><i id="barfill"></i></span>
+    <span class="pct" id="pcttext">0 / 48 · 0%</span>
+    <button class="reset" id="resetbtn" type="button">Reset</button>
+  </div>
+</div>
+
+<section id="cal" style="padding-top:1.5rem">
+  <h2>The twelve weeks</h2>
+  <p class="deck">Hooks are written to be used, not admired — edit them into your voice, keep the shape. Tick a slot when it ships. Target is 80% over the quarter; the plan expects you to miss about eight.</p>
+  <div id="months"></div>
+</section>
+
+<section>
+  <h2>Redaction rules</h2>
+  <p class="deck">You post about work you actually do. That's the edge and the risk. Five rules keep the edge and kill the risk — run all five on every post.</p>
+  <div class="guard">
+    <ol>
+      <li><b>Never name a customer.</b> Not even "a Fortune 500 insurer." Say "a customer."</li>
+      <li><b>Ratio, not absolute.</b> "Cut cost per resolved ticket 60%" travels. Dollar figures are your employer's financials.</li>
+      <li><b>Round hard, and say you rounded.</b> Precision implies a dashboard you shouldn't be quoting.</li>
+      <li><b>Change the domain when the lesson survives it.</b> Tell it about the industry you don't work in. That's generalizing, not lying.</li>
+      <li><b>Nothing unshipped.</b> No roadmap, no dates, no codenames, no headcount.</li>
+    </ol>
+    <p class="gate">If my VP, my legal team, and my competitor all read this on the same morning — is any of them surprised?</p>
+    <p style="margin:.5rem 0 0;font-size:.9375rem;color:var(--ink-2)">If yes, cut until no. The specifics you lose come back from the artifacts — they're built on public data, which is exactly why they exist.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What actually counts</h2>
+  <p class="deck">Impressions are the second way this dies. A post with 40,000 impressions and no DMs did less for you than one with 900 that a VP of Product saved.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Signal</th><th>By week 12</th></tr></thead>
+      <tbody>
+        <tr><td>Inbound conversations with people who hire</td><td class="t">3+</td></tr>
+        <tr><td>Artifact stars, forks, downloads</td><td class="t">50+</td></tr>
+        <tr><td>Subscribers who opened all three essays</td><td class="t">40+</td></tr>
+        <tr><td>Times someone cited your artifact or number</td><td class="t">2+</td></tr>
+        <tr><td><b>Posts shipped ÷ posts planned</b> — the only one fully in your control</td><td class="t">≥80%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin:1.1rem 0 0;color:var(--ink-2);font-size:.9375rem">Below 80% for two weeks running, don't add discipline — <b>cut scope</b>. One LinkedIn post and one video a week, held for a year, beats a full cadence abandoned in March. The compounding is in the years.</p>
+</section>
+
+<footer>
+  Full system, templates and build specs live in <span style="font-family:var(--mono);font-size:.8125rem">personalOS/learning-in-public/</span>. Progress ticks are stored in this browser only.
+</footer>
+</div>
+
+<script>
+const MONTHS=[
+ {pc:"--p1",label:"Month 1 · Weeks 1–4",title:"Problem Selection & Evals",
+  goal:"By week 4 the triage rubric and eval harness are public, and you've said one genuinely uncomfortable true thing about how AI features get greenlit.",
+  weeks:[
+  {n:1,t:"The demo gap",
+   unit:"Take a feature you've shipped. Reconstruct what people believed from the demo vs. what the eval eventually said. Write both numbers down.",
+   slots:[
+    ["LinkedIn A · Tue","“The demo worked every single time. Then we built the eval set and it scored 61%.” Land on the mechanism: a demo is a sample of size 8, chosen by the person who built it, on inputs they already knew worked."],
+    ["LinkedIn B · Thu","“Your eval score going down is usually good news — it means you finally built one that can tell the difference between working and not working.”"],
+    ["Video 1 · Mon · face","“The AI demo that works every time is the most dangerous artifact in your company.” 30s, one idea, stop."],
+    ["Video 2 · Fri · screen","“I'm going to show you the exact spreadsheet that killed a feature we were all excited about.” Scroll the failure rows, land on the score."]],
+   x:"“Your AI demo is a sample of size 8, chosen by the person who built it, on inputs they already knew worked.”"},
+  {n:2,t:"The human baseline nobody measured",
+   unit:"Pick a task your product does. Actually measure how accurate a human is at it. Most teams never have. Do it badly, in an hour.",
+   slots:[
+    ["LinkedIn A · Tue","“‘The model is only 82% accurate, we can't ship.’ — How accurate are your humans? Silence. Every time.” Then: how to measure a baseline in one afternoon."],
+    ["LinkedIn B · Thu","Three ways accuracy lies: it hides which errors, it ignores recoverability, and it has no opinion about cost. What you use instead."],
+    ["Video 1 · Mon · face","“Everyone asks how accurate the AI is. Nobody asks how accurate the humans are. Guess which one is usually worse.”"],
+    ["Video 2 · Fri · screen","“Here's how to measure your human baseline in one afternoon, with a spreadsheet and 50 rows.” Walk it live."]],
+   x:"“‘The model is 82% accurate, we can't ship.’ How accurate are your humans? — has ended more debates than any question I know."},
+  {n:3,t:"Building the golden set in public",
+   unit:"Actually build the 50-example golden set for evals-starter. Post the mess while it's still messy.",
+   slots:[
+    ["LinkedIn A · Tue","“I want to tell you about example #34, because it broke my entire mental model of the problem.” The one case where nobody could agree what the right answer was. Best post of the month."],
+    ["LinkedIn B · Thu","“Why 50 examples beats 5,000. You'll change the prompt eleven times before the 5,000 set is done.”"],
+    ["Video 1 · Mon · face","“I found the bug in our AI product and it wasn't in the model. It was that three of us had three different definitions of a correct answer.”"],
+    ["Video 2 · Fri · screen","“50 rows. That's the entire eval set. Let me show you what's in each column and why.”"]],
+   x:"“Half of building an eval set is discovering your team never agreed on what ‘correct’ means. The eval is a byproduct. The disagreement is the finding.”"},
+  {n:4,t:"Ship the rubric + harness",
+   unit:"Publish ai-problem-triage and evals-starter. Write the essay.",
+   ship:"Artifacts: ai-problem-triage + evals-starter. Substack #1 — “How to know if your AI feature is actually working.” ~1,500 words. Free, no email gate, ever.",
+   slots:[
+    ["LinkedIn A · Tue","Launch. “Six dimensions. The top two are worth 45 of the 100 points, and if a use case fails them nothing else can save it: can you tell if the output was right, and what does a wrong answer cost vs. a missed one?”"],
+    ["LinkedIn B · Thu","“Most AI projects don't fail in production. They fail in the first meeting, when nobody asks how we'll know if it worked.” Four doomed greenlights and the question that would have killed each in ten minutes."],
+    ["Video 1 · Mon · screen","“I scored four real AI product ideas with this rubric. Three failed on the same line.” Score them live."],
+    ["Video 2 · Fri · face","“If you can't tell whether the answer was right, you don't have an AI product. You have a demo with a subscription.”"]],
+   x:"Artifact drop: one post, the rubric as an image, the link. Not a thread."}]},
+
+ {pc:"--p2",label:"Month 2 · Weeks 5–8",title:"Technical Architectural Fluency",
+  goal:"By week 8 the four-ways benchmark is public with real latency and cost numbers, and you can be trusted in an architecture conversation without a laptop open.",
+  weeks:[
+  {n:5,t:"Pre-register the experiment",
+   unit:"Announce the benchmark. Pick a public 200-page document, write 50 questions, define the metrics before you have results.",
+   slots:[
+    ["LinkedIn A · Tue","“Which is right for document Q&A — long context, RAG, a fine-tune, or an agent loop? Same task, same 50 questions, four builds. Predictions in the comments; I'll post the table in three weeks.” Prediction requests are the highest-comment format that isn't engagement bait."],
+    ["LinkedIn B · Thu","“Fine-tuning changes behavior. RAG supplies knowledge. ‘Our model doesn't know our product’ is a RAG problem; ‘our model won't stop writing like a chatbot’ is a fine-tuning problem.”"],
+    ["Video 1 · Mon · face","“Fine-tuning is not how you teach a model facts. If you take one thing from me this year, take that.”"],
+    ["Video 2 · Fri · screen","“Four ways to build the same feature. I'm building all of them and posting the losers too.”"]],
+   x:"“Most of the RAG-vs-fine-tune debate is two people answering different questions and thinking they disagree.”"},
+  {n:6,t:"Latency is a product decision",
+   unit:"Instrument all four builds. Get p50 and p95. Notice the p95.",
+   slots:[
+    ["LinkedIn A · Tue","“200ms, 2 seconds and 20 seconds aren't three speeds of the same product. They're three different products.” Inline / streaming / job-plus-notification. ‘We'll optimize latency later’ is a product decision made by declining to make it."],
+    ["LinkedIn B · Thu","“Your p50 is a vanity metric. Users experience their worst day — the long document, the cold cache, the retry.” Your benchmark's p95 gap and what it ruled out."],
+    ["Video 1 · Mon · face","“Nobody's product is slow at the median. Everybody's product is slow on the day it matters.”"],
+    ["Video 2 · Fri · screen","“Watch these four versions answer the same question. One of them is still going.” Real-time, no speed-up. Highest-shareability video of the quarter — make it."]],
+   x:"“‘We'll optimize latency later’ is a product decision made by declining to make it.”"},
+  {n:7,t:"Context windows and the agent tax",
+   unit:"Run the context-length sweep. Count agent steps. Find the runaway loops.",
+   slots:[
+    ["LinkedIn A · Tue","“A 1M token context window does not mean you should use 1M tokens.” Attention dilutes, you re-pay the whole context every turn, and p95 scales worse than p50. Where your numbers crossed over."],
+    ["LinkedIn B · Thu","“The agent worked beautifully and cost 11x the simplest version — not because agents are bad, but because an agent trades tokens for coverage.” The routing rule that got most of the accuracy at a fraction of the cost."],
+    ["Video 1 · Mon · screen","“I let the agent run without a step limit. It cost me $X to answer one question.” Show the trace and the counter."],
+    ["Video 2 · Fri · face","“Bigger context windows made me a worse product manager for about six months. Here's what broke.”"]],
+   x:"“Agents trade tokens for coverage. They handle the weird 15% — and pay for it by burning steps on the easy 85% too. Route, don't replace.”"},
+  {n:8,t:"Ship the benchmark",
+   unit:"Publish the table, the code, and the 50-question set.",
+   ship:"Artifact: Same Feature, Four Ways. Substack #2 — ~2,000 words, the definitive version. Your best interview artifact of the quarter; link it in your LinkedIn About permanently.",
+   slots:[
+    ["LinkedIn A · Tue","The results, as an image. “The ranking on accuracy and the ranking on cost per correct answer are almost inverted — and that column is the one I'd put in front of an exec.” Numbers in an image get reshared; numbers in body text don't."],
+    ["LinkedIn B · Thu","The decision tree, starting where most people don't: what latency does the UX require? Then knowledge → retrieval, behavior → fine-tune, unpredictable shape → agent with a step budget. Cost last. “Most teams start at cost with a model already chosen and work backwards to justify it.”"],
+    ["Video 1 · Mon · screen","“The results are in and the winner is not the one I'd have bet on.” Reveal the table row by row."],
+    ["Video 2 · Fri · face","“You don't need to write production code to make this call. You need to ask four questions in the right order.”"]],
+   x:"Quote your own table. One post, image, link."}]},
+
+ {pc:"--p3",label:"Month 3 · Weeks 9–12",title:"Monetization & Unit Economics",
+  goal:"By week 12 token-pnl is public, five teardowns are written, and you own a clear, quotable position on why seat pricing breaks for agents.",
+  weeks:[
+  {n:9,t:"Cost per successful task",
+   unit:"Build the core of token-pnl. Model the retry tax specifically.",
+   slots:[
+    ["LinkedIn A · Tue","“Every AI cost model I've been shown computes cost per API call. That's the wrong denominator.” Between the call and the success sit retries, user re-runs, expensive-model fallback, and the human who cleans up the rest."],
+    ["LinkedIn B · Thu","“AI products don't have SaaS margins, and pretending otherwise is how boards get surprised.” 40–60% is normal; the marginal cost of your best user is real and growing. That's a PM problem, not finance's."],
+    ["Video 1 · Mon · face","“Your AI feature's cost per API call is a made-up number. Here's the one that isn't.”"],
+    ["Video 2 · Fri · screen","“Watch what a 15% retry rate does to this margin.” Type it in, let the number move on camera. Live-changing numbers are the strongest screen format there is."]],
+   x:"“Cost per API call is the wrong denominator. Cost per successful task is the business.”"},
+  {n:10,t:"Why seats break",
+   unit:"Model the same feature under seat, usage and outcome pricing. Find the crossover.",
+   slots:[
+    ["LinkedIn A · Tue","Flagship post of the quarter. “Seat pricing is a bet that your software makes each person more productive. The moment an agent does the work instead of a person, you get paid less exactly when you deliver more — and you did it to yourself by succeeding.”"],
+    ["LinkedIn B · Thu","“Outcome pricing sounds obviously right and is operationally brutal.” Who adjudicates the outcome, who gets attribution when a human edited your draft, and revenue your CFO can't forecast. Still often right — go in knowing the cost."],
+    ["Video 1 · Mon · face","“Seat-based pricing is a suicide pact if you're building agents. Let me show you the math.”"],
+    ["Video 2 · Fri · screen","“Same product, three pricing models. Watch what happens to revenue when the AI gets better at its job.”"]],
+   x:"“Seat pricing + agents = you get paid less exactly when you deliver more.”"},
+  {n:11,t:"The whale problem",
+   unit:"Model margin by user decile. Write the five pricing teardowns.",
+   slots:[
+    ["LinkedIn A · Tue","“Your most engaged users are losing you the most money, and you're celebrating them in the Monday metrics review.” Where the top decile goes margin-negative, and three fixes that don't feel punitive."],
+    ["LinkedIn B · Thu","“Everybody ends up at credits, and everybody's users hate credits.” Credits decouple your price from your cost — which is exactly why nobody can predict their bill, and unpredictable bills kill expansion revenue."],
+    ["Video 1 · Mon · screen","“I ranked five AI companies' pricing pages by how honest they are about what you'll actually pay.” Screen-record and react."],
+    ["Video 2 · Fri · face","“Your power users are your worst customers and your dashboard is lying to you about it.”"]],
+   x:"“Everyone lands on credits. Credits decouple price from cost — which is exactly why users can't predict their bill.”"},
+  {n:12,t:"Ship the model + the retro",
+   unit:"Publish token-pnl. Write the essay. Write the retrospective.",
+   ship:"Artifact: token-pnl + 5 teardowns. Substack #3 — “The unit economics of an AI product.” Close by announcing Q2's question, so the list has a reason to stay.",
+   slots:[
+    ["LinkedIn A · Tue","Launch. “Put in usage shape, token mix, cache hit rate and retry rate. Get cost per successful task, margin under three pricing models, and the decile chart showing which users you're losing money on.” Free, no gate."],
+    ["LinkedIn B · Thu","The quarter retro — the post that converts everything into a job conversation. Three things you believe more strongly, one you've completely changed your mind about, all three tools linked. Close: “If your team is putting AI in front of real users, I'd like to hear what's breaking.”"],
+    ["Video 1 · Mon · screen","“Type in your AI feature's usage and this tells you if the business works.” Demo live."],
+    ["Video 2 · Fri · face","“Three months of publishing the numbers behind my AI work. Here's the thing I was most wrong about.” Lead with the mistake — it outperforms the win every time."]],
+   x:"Artifact drop, then the retro's single sharpest line, three days later."}]}
+];
+
+const KEY="stn.progress.v1";
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){state={}}
+
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let total=0;
+const host=document.getElementById("months");
+let html="";
+
+MONTHS.forEach((m,mi)=>{
+  html+=`<div class="month-head" style="--pc:var(${m.pc})">
+    <div class="label">${esc(m.label)}</div>
+    <h3>${esc(m.title)}</h3><p>${esc(m.goal)}</p></div>`;
+  m.weeks.forEach(w=>{
+    total+=w.slots.length;
+    let slots="";
+    w.slots.forEach((s,si)=>{
+      const id=`w${w.n}s${si}`;
+      const on=state[id]?" checked":"";
+      slots+=`<li class="slot"><input type="checkbox" id="${id}" data-id="${id}"${on}>
+        <label for="${id}"><span class="meta">${esc(s[0])}</span><span class="hook">${esc(s[1])}</span></label></li>`;
+    });
+    html+=`<details class="week" style="--pc:var(${m.pc})"${w.n===1?" open":""}>
+      <summary><span class="wk">WK ${String(w.n).padStart(2,"0")}</span>
+      <span class="wt">${esc(w.t)}</span>
+      <span class="count" data-week="${w.n}">0/${w.slots.length}</span></summary>
+      <div class="wbody">
+        <p class="unit"><b>The unit</b>${esc(w.unit)}</p>
+        <ul class="slots">${slots}</ul>
+        ${w.ship?`<div class="ship"><b>Ships this week</b>${esc(w.ship)}</div>`:""}
+        <p class="xtrig"><b>X — if triggered</b><br>${esc(w.x)}</p>
+      </div></details>`;
+  });
+});
+host.innerHTML=html;
+
+const fill=document.getElementById("barfill"),pct=document.getElementById("pcttext");
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function refresh(){
+  let done=0;
+  document.querySelectorAll('.slot input').forEach(i=>{if(i.checked)done++});
+  const p=total?Math.round(done/total*100):0;
+  fill.style.width=p+"%";
+  pct.textContent=`${done} / ${total} · ${p}%`;
+  document.querySelectorAll('[data-week]').forEach(el=>{
+    const n=el.getAttribute("data-week");
+    const ins=[...document.querySelectorAll(`.slot input[data-id^="w${n}s"]`)];
+    el.textContent=`${ins.filter(i=>i.checked).length}/${ins.length}`;
+  });
+}
+host.addEventListener("change",e=>{
+  const i=e.target;
+  if(!i.dataset||!i.dataset.id)return;
+  if(i.checked)state[i.dataset.id]=1;else delete state[i.dataset.id];
+  save();refresh();
+});
+document.getElementById("resetbtn").addEventListener("click",()=>{
+  state={};save();
+  document.querySelectorAll('.slot input').forEach(i=>i.checked=false);
+  refresh();
+});
+refresh();
+</script>

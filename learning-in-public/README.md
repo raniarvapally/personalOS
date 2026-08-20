@@ -106,3 +106,9 @@ where the recruiter conversation actually starts.
 
 Do not build the flagship artifacts before you start posting. You post *while* building them. The build
 is the content.
+
+## The tracker page
+
+A phone-friendly version of the calendar with a shipped/planned tracker lives in
+[`ship-the-numbers.html`](ship-the-numbers.html), published as an artifact at
+https://claude.ai/code/artifact/184e7d00-030b-4e9f-9bfb-619627858150 — republish that same file to update it.
